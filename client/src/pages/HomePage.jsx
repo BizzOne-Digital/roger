@@ -10,6 +10,7 @@ import { mergeHomeTestimonials } from '../data/homeTestimonials';
 import { TESTIMONIALS_UPDATED_EVENT } from '../utils/testimonialsEvents';
 import TheKnotBadge from '../components/ui/TheKnotBadge';
 import SocialFeedSection from '../components/home/SocialFeedSection';
+import ExpoGallerySection from '../components/home/ExpoGallerySection';
 
 export default function HomePage() {
   const [testimonials, setTestimonials] = useState([]);
@@ -52,6 +53,7 @@ export default function HomePage() {
           <TheKnotBadge />
         </div>
       </section>
+      <ExpoGallerySection limit={8} />
       <SocialFeedSection />
       <BookingCTA />
     </>

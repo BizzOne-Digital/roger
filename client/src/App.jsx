@@ -22,6 +22,7 @@ import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import ContactPage from './pages/ContactPage';
 import AboutPage from './pages/AboutPage';
+import GalleryPage from './pages/GalleryPage';
 import BridalExpoPage from './pages/BridalExpoPage';
 import BridalExpoThankYouPage from './pages/BridalExpoThankYouPage';
 import AdminLogin from './admin/pages/AdminLogin';
@@ -48,6 +49,7 @@ function App() {
                 <Route path="services/corporate" element={<CorporateServicesPage />} />
                 <Route path="services/glam" element={<GlamAddOnPage />} />
                 <Route path="testimonials" element={<TestimonialsPage />} />
+                <Route path="gallery" element={<GalleryPage />} />
                 <Route path="pricing" element={<PricingPage />} />
                 <Route path="shop" element={<ShopPage />} />
                 <Route path="shop/:slug" element={<ProductDetailPage />} />

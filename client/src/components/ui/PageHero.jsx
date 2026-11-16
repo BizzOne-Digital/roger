@@ -12,6 +12,12 @@ const HERO_VARIANTS = {
     eyebrow: 'Client Love',
     alt: 'Wedding guests celebrating at photo booth',
   },
+  gallery: {
+    image: '/hero-bg.png',
+    watermark: '/banner-hero.png',
+    eyebrow: 'Recent Event',
+    alt: 'Sacramento Bridal & Wedding Expo gallery',
+  },
   pricing: {
     image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600&q=80',
     eyebrow: 'Tailored For You',
