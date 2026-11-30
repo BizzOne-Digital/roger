@@ -23,8 +23,8 @@ import BlogDetailPage from './pages/BlogDetailPage';
 import ContactPage from './pages/ContactPage';
 import AboutPage from './pages/AboutPage';
 import GalleryPage from './pages/GalleryPage';
-import BridalExpoPage from './pages/BridalExpoPage';
-import BridalExpoThankYouPage from './pages/BridalExpoThankYouPage';
+import GalleryAlbumPage from './pages/GalleryAlbumPage';
+import AdminGallery from './admin/pages/AdminGallery';
 import AdminLogin from './admin/pages/AdminLogin';
 import AdminDashboard from './admin/pages/AdminDashboard';
 import AdminProducts from './admin/pages/AdminProducts';
@@ -50,6 +50,7 @@ function App() {
                 <Route path="services/glam" element={<GlamAddOnPage />} />
                 <Route path="testimonials" element={<TestimonialsPage />} />
                 <Route path="gallery" element={<GalleryPage />} />
+                <Route path="gallery/:slug" element={<GalleryAlbumPage />} />
                 <Route path="pricing" element={<PricingPage />} />
                 <Route path="shop" element={<ShopPage />} />
                 <Route path="shop/:slug" element={<ProductDetailPage />} />
@@ -61,8 +62,8 @@ function App() {
                 <Route path="blog/:slug" element={<BlogDetailPage />} />
                 <Route path="about" element={<AboutPage />} />
                 <Route path="contact" element={<ContactPage />} />
-                <Route path="bridal-expo" element={<BridalExpoPage />} />
-                <Route path="bridal-expo/thank-you" element={<BridalExpoThankYouPage />} />
+                {/* The November 2026 expo has passed: old links go to its photo album. */}
+                <Route path="bridal-expo/*" element={<Navigate to="/gallery/california-bridal-wedding-expo" replace />} />
               </Route>
 
               <Route path="admin/login" element={<AdminLogin />} />
@@ -74,6 +75,7 @@ function App() {
                 <Route path="orders" element={<AdminOrders />} />
                 <Route path="orders/:id" element={<AdminOrders />} />
                 <Route path="testimonials" element={<AdminTestimonials />} />
+                <Route path="gallery" element={<AdminGallery />} />
                 <Route path="analytics" element={<AdminAnalytics />} />
               </Route>
 

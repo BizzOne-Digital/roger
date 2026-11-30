@@ -8,11 +8,14 @@ import {
   OUR_STORY,
   OUR_STORY_HOME_EXCERPT,
   RED_ROSE_PROMISE,
-  BRIDAL_EXPO_ANNOUNCEMENT,
 } from '../../data/homeContent';
 import OurStoryContent from '../ui/StoryRichText';
 import CustomPrintsSection from './CustomPrintsSection';
 import { BUSINESS } from '../../utils/constants';
+import { RegisterInquireCta } from '../cta/CtaButtons';
+import RedRoseSpecialBanner from './RedRoseSpecialBanner';
+import RedRoseDifferenceSection from './RedRoseDifferenceSection';
+import { EXPO_ALBUM_PATH } from '../../data/galleryDefaults';
 
 export default function HomeOpeningSection() {
   return (
@@ -59,32 +62,27 @@ export default function HomeOpeningSection() {
               {text}
             </p>
           ))}
+          <RegisterInquireCta placement="home-hero" size="lg" className="mt-8" />
         </div>
       </section>
 
+      <RedRoseSpecialBanner />
+
+      <RedRoseDifferenceSection />
+
       <CustomPrintsSection className="!py-10 md:!py-14 pt-0" />
 
-      <section className="section-padding bg-softBlush pt-0 pb-10 md:pb-12">
-        <div className="max-w-3xl mx-auto px-4">
-          <div className="rounded-lg border border-antiqueGold/35 bg-warmIvory/90 p-6 md:p-8 text-center shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-antiqueGold mb-2">
-              {BRIDAL_EXPO_ANNOUNCEMENT.eyebrow}
-            </p>
-            <h2 className="font-display text-xl md:text-2xl font-semibold text-charcoal mb-2">
-              {BRIDAL_EXPO_ANNOUNCEMENT.title}
-            </h2>
-            <p className="text-charcoal font-semibold">{BRIDAL_EXPO_ANNOUNCEMENT.when}</p>
-            <p className="text-body-muted text-sm md:text-base mt-1">{BRIDAL_EXPO_ANNOUNCEMENT.where}</p>
-            <p className="text-body-muted text-sm md:text-base mt-4 leading-relaxed">
-              {BRIDAL_EXPO_ANNOUNCEMENT.detail}
-            </p>
-            <p className="text-antiqueGold font-bold text-sm md:text-base mt-4">
-              {BRIDAL_EXPO_ANNOUNCEMENT.offer}
-            </p>
-            <Link to="/bridal-expo" className="btn-primary inline-flex text-sm mt-5">
-              Bridal Expo Registration
-            </Link>
-          </div>
+      <section className="section-padding bg-softBlush py-8 md:py-10 border-t border-antiqueGold/15">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <p className="font-display text-xl md:text-2xl font-semibold text-charcoal">
+            Thank you to everyone who stopped by at the California Bridal &amp; Wedding Expo!
+          </p>
+          <p className="text-body-muted text-base mt-2">
+            Look through the photos to see the fun our guests had at the Red Rose Photo Booth.
+          </p>
+          <Link to={EXPO_ALBUM_PATH} className="btn-secondary inline-flex mt-5">
+            See the Bridal Expo Photos
+          </Link>
         </div>
       </section>
 

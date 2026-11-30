@@ -7,6 +7,8 @@ import BrandLogo from '../ui/BrandLogo';
 import BookingLink from '../ui/BookingLink';
 import { NAV_LINKS, NAV_LINKS_EXTENDED } from '../../utils/constants';
 import SocialLinks from '../ui/SocialLinks';
+import { INQUIRY_FORM_URL } from '../../utils/redRoseLinks';
+import { trackEvent } from '../../utils/trackEvent';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -97,14 +99,24 @@ export default function Header() {
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <SocialLinks variant="header" className="hidden md:flex" />
+            <a
+              href={INQUIRY_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('cta_register_inquire', 'header')}
+              className="hidden sm:inline-flex items-center justify-center px-4 lg:px-5 py-2.5 text-xs lg:text-sm font-bold tracking-[0.14em] uppercase bg-antiqueGold text-charcoal border border-antiqueGold hover:bg-champagneGold transition-all duration-300"
+            >
+              Register &amp; Inquire
+            </a>
             <BookingLink
-              className={`hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-sm lg:text-base font-bold tracking-[0.18em] uppercase border transition-all duration-300 ${
+              onClick={() => trackEvent('cta_book_event', 'header')}
+              className={`hidden lg:inline-flex items-center justify-center px-6 py-2.5 text-sm lg:text-base font-bold tracking-[0.18em] uppercase border transition-all duration-300 ${
                 onDarkHero || scrolled
                   ? 'border-antiqueGold text-antiqueGold hover:bg-antiqueGold hover:text-charcoal'
                   : 'border-antiqueGold text-antiqueGold hover:bg-antiqueGold hover:text-charcoal'
               }`}
             >
-              Book Now
+              Book Your Event
             </BookingLink>
 
             <button
@@ -179,11 +191,26 @@ export default function Header() {
                       transition={{ delay: NAV_LINKS_EXTENDED.length * 0.04 }}
                       className="w-full pt-6 mt-4 border-t border-antiqueGold/25 text-center"
                     >
+                      <a
+                        href={INQUIRY_FORM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          trackEvent('cta_register_inquire', 'mobile-menu');
+                          setMobileOpen(false);
+                        }}
+                        className="inline-flex w-full max-w-xs justify-center px-8 py-3.5 mb-3 bg-antiqueGold text-charcoal text-sm font-bold tracking-[0.2em] uppercase hover:bg-champagneGold transition-colors"
+                      >
+                        Register &amp; Inquire
+                      </a>
                       <BookingLink
-                        onClick={() => setMobileOpen(false)}
+                        onClick={() => {
+                          trackEvent('cta_book_event', 'mobile-menu');
+                          setMobileOpen(false);
+                        }}
                         className="inline-flex w-full max-w-xs justify-center px-8 py-3.5 border-2 border-antiqueGold text-antiqueGold text-sm font-bold tracking-[0.2em] uppercase hover:bg-antiqueGold hover:text-charcoal transition-colors"
                       >
-                        Book Now
+                        Book Your Event
                       </BookingLink>
                     </motion.li>
                     <motion.li

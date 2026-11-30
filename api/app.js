@@ -17,6 +17,7 @@ import contactRoutes from './routes/contactRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import configRoutes from './routes/configRoutes.js';
+import galleryRoutes from './routes/galleryRoutes.js';
 import { sanitizeInput } from './middleware/sanitize.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { createCorsOriginValidator, getAllowedCorsOrigins } from './config/corsOrigins.js';
@@ -91,6 +92,7 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/uploads', uploadRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/config', configRoutes);
+app.use('/api/gallery', galleryRoutes);
 
 if (serveFrontend) {
   app.use(express.static(frontendDistPath, {

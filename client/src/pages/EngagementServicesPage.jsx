@@ -8,6 +8,7 @@ import {
   ENGAGEMENT_PAGE_COPY,
 } from '../data/homeContent';
 import { PackageBookCtaLink } from '../components/pricing/PackageBookingLink';
+import { RegisterInquireCta } from '../components/cta/CtaButtons';
 import { BUSINESS, formatPrice } from '../utils/constants';
 
 function tierLabel(tier) {
@@ -110,6 +111,8 @@ export default function EngagementServicesPage() {
               View wedding packages →
             </Link>
           </p>
+
+          <RegisterInquireCta placement="engagement" className="mb-8" />
 
           <div className="flex flex-wrap justify-center gap-4">
             <PackageBookCtaLink

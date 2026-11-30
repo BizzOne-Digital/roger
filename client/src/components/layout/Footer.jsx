@@ -4,6 +4,8 @@ import BrandLogo from '../ui/BrandLogo';
 import TheKnotBadge from '../ui/TheKnotBadge';
 import { BUSINESS } from '../../utils/constants';
 import SocialLinks from '../ui/SocialLinks';
+import { RegisterInquireCta } from '../cta/CtaButtons';
+import { trackEvent } from '../../utils/trackEvent';
 
 export default function Footer() {
   return (
@@ -23,7 +25,7 @@ export default function Footer() {
           <div>
             <h3 className="font-display text-xl font-semibold text-antiqueGold mb-4">Quick Links</h3>
             <ul className="space-y-2.5">
-              {['About', 'Services', 'Pricing', 'Shop', 'Booking', 'Contact'].map((item) => (
+              {['About', 'Services', 'Pricing', 'Gallery', 'Shop', 'Booking', 'Contact'].map((item) => (
                 <li key={item}>
                   <Link
                     to={`/${item.toLowerCase()}`}
@@ -41,13 +43,13 @@ export default function Footer() {
             <ul className="space-y-3 text-base">
               <li className="flex items-start gap-2 text-warmIvory/90 font-medium">
                 <PhoneIcon className="w-4 h-4 text-antiqueGold mt-0.5 shrink-0" />
-                <a href={`tel:${BUSINESS.phoneRaw}`} className="hover:text-antiqueGold font-semibold">
+                <a href={`tel:${BUSINESS.phoneRaw}`} onClick={() => trackEvent('phone_click', 'footer')} className="hover:text-antiqueGold font-semibold">
                   {BUSINESS.phone}
                 </a>
               </li>
               <li className="flex items-start gap-2 text-warmIvory/90 font-medium">
                 <EmailIcon className="w-4 h-4 text-antiqueGold mt-0.5 shrink-0" />
-                <a href={`mailto:${BUSINESS.email}`} className="hover:text-antiqueGold font-semibold break-all">
+                <a href={`mailto:${BUSINESS.email}`} onClick={() => trackEvent('email_click', 'footer')} className="hover:text-antiqueGold font-semibold break-all">
                   {BUSINESS.email}
                 </a>
               </li>
@@ -70,6 +72,7 @@ export default function Footer() {
             <p className="text-body-muted-light mb-4">
               Hours: Mon–Sat 9AM–6PM
             </p>
+            <RegisterInquireCta placement="footer" tone="dark" showCaption={false} align="left" className="mb-5" />
             <p className="font-display text-lg font-semibold text-antiqueGold mb-3">Follow Us</p>
             <SocialLinks variant="footer" />
           </div>

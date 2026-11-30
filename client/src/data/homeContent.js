@@ -95,15 +95,6 @@ export const RED_ROSE_PROMISE = {
   ],
 };
 
-export const BRIDAL_EXPO_ANNOUNCEMENT = {
-  eyebrow: 'Meet us in person',
-  title: 'California Bridal & Wedding Expo',
-  when: 'Sunday, November 15, 2026',
-  where: 'SAFE Credit Union Convention Center · Sacramento, CA',
-  detail:
-    'Red Rose Photo Booth will be an exhibitor — stop by our booth to see the experience and chat about your wedding day.',
-  offer: 'Register to receive a discount on any wedding package. Offer ends December 12th.',
-};
 
 export const ABOUT_PAGE = {
   title: OUR_STORY.title,

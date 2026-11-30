@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageHero from '../components/ui/PageHero';
 import { SectionHeader } from '../components/ui/SectionTypography';
-import BookingLink from '../components/ui/BookingLink';
+import { RegisterInquireCta, InquiryOrBookChooser } from '../components/cta/CtaButtons';
+import RedRoseSpecialBanner from '../components/home/RedRoseSpecialBanner';
 import {
   HOME_PACKAGES,
   PACKAGE_INCLUDES,
@@ -21,6 +21,10 @@ import CustomPrintsSection from '../components/home/CustomPrintsSection';
 import { formatPrice } from '../utils/constants';
 
 const faqs = [
+  {
+    q: 'Do I have to book to ask about pricing or availability?',
+    a: 'No. Use Register & Inquire to check availability for your date, ask questions, discuss packages, and receive a free personalized quote. There is no payment, contract, or commitment. When you are ready to reserve, use Book Your Event.',
+  },
   {
     q: 'How do I lock in my date?',
     a: 'Use our secure BoothBook online booking page to check availability, select your package, and pay your $100 booking retainer through Stripe. You can also contact Roger directly for a consultation.',
@@ -71,12 +75,16 @@ export default function PricingPage() {
         subtitle={PACKAGE_PAGE_INTRO.lead}
       />
 
+      <RedRoseSpecialBanner placement="pricing-special" />
+
       <section className="section-padding bg-warmIvory">
         <div className="max-w-6xl mx-auto">
           <SectionHeader title="Package Overview" className="mb-4" />
           <p className="text-body-muted text-center text-base md:text-lg max-w-3xl mx-auto mb-10 leading-relaxed">
             {PACKAGE_PAGE_INTRO.body}
           </p>
+
+          <RegisterInquireCta placement="pricing-top" className="mb-10" />
 
           <CustomPrintsSection className="!py-8 md:!py-10 mb-8 rounded-lg border border-antiqueGold/20 bg-white/50" />
 
@@ -213,12 +221,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div className="text-center mb-12">
-            <div className="flex flex-wrap justify-center gap-4">
-              <BookingLink className="btn-primary">Check Availability & Book</BookingLink>
-              <Link to="/contact#inquiry-form" className="btn-secondary">Request a Consultation</Link>
-            </div>
-          </div>
+          <InquiryOrBookChooser placement="pricing-bottom" className="mb-14" />
 
           <SectionHeader title="Frequently Asked Questions" align="left" className="mb-8" />
           <div className="space-y-4">

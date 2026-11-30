@@ -1,5 +1,4 @@
-import BookingLink from '../components/ui/BookingLink';
-import { Link } from 'react-router-dom';
+import { InquiryOrBookChooser } from '../components/cta/CtaButtons';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageHero from '../components/ui/PageHero';
 import HomeServicesSection from '../components/home/HomeServicesSection';
@@ -26,11 +25,8 @@ export default function ServicesPage() {
       <HomeServicesSection className="!pt-0" />
 
       <section className="section-padding pt-0 bg-warmIvory">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-4">
-          <BookingLink className="btn-primary">Book Your Experience</BookingLink>
-          <Link to="/contact" className="btn-secondary">
-            Request a Consultation
-          </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <InquiryOrBookChooser placement="services" />
         </div>
       </section>
     </>

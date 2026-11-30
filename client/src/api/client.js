@@ -101,7 +101,17 @@ export const contactAPI = {
 
 export const analyticsAPI = {
   recordPageView: (data) => api.post('/analytics/pageview', data),
+  recordEvent: (data) => api.post('/analytics/event', data),
   getSummary: (params) => api.get('/analytics/summary', { params }),
+};
+
+export const galleryAPI = {
+  getAll: () => api.get('/gallery'),
+  getBySlug: (slug) => api.get(`/gallery/slug/${slug}`),
+  getAllAdmin: () => api.get('/gallery/admin/all'),
+  create: (data) => api.post('/gallery', data),
+  update: (id, data) => api.put(`/gallery/${id}`, data),
+  delete: (id) => api.delete(`/gallery/${id}`),
 };
 
 export const uploadAPI = {

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { recordPageView, getAnalyticsSummary } from '../controllers/analyticsController.js';
+import { recordPageView, recordEvent, getAnalyticsSummary } from '../controllers/analyticsController.js';
 import { protect } from '../middleware/auth.js';
 
 const router = Router();
@@ -12,6 +12,7 @@ const pageViewLimiter = rateLimit({
 });
 
 router.post('/pageview', pageViewLimiter, recordPageView);
+router.post('/event', pageViewLimiter, recordEvent);
 router.get('/summary', protect, getAnalyticsSummary);
 
 export default router;

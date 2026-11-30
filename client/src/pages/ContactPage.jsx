@@ -7,7 +7,9 @@ import { BUSINESS, EVENT_TYPES } from '../utils/constants';
 import SocialLinks from '../components/ui/SocialLinks';
 import PageHero from '../components/ui/PageHero';
 import { PhoneIcon, EmailIcon } from '../components/icons/Icons';
-import { OUR_STORY, OUR_STORY_CONTACT_EXCERPT, BRIDAL_EXPO_ANNOUNCEMENT } from '../data/homeContent';
+import { OUR_STORY, OUR_STORY_CONTACT_EXCERPT } from '../data/homeContent';
+import { RegisterInquireCta, BookEventCta } from '../components/cta/CtaButtons';
+import { trackEvent } from '../utils/trackEvent';
 import OurStoryContent from '../components/ui/StoryRichText';
 
 export default function ContactPage() {
@@ -57,7 +59,7 @@ export default function ContactPage() {
             <h2 className="section-heading text-2xl md:text-3xl mb-6">Contact Information</h2>
 
             <div className="space-y-6 mb-8">
-              <a href={`tel:${BUSINESS.phoneRaw}`} className="flex items-center gap-4 group">
+              <a href={`tel:${BUSINESS.phoneRaw}`} onClick={() => trackEvent('phone_click', 'contact')} className="flex items-center gap-4 group">
                 <div className="w-12 h-12 rounded-full border border-antiqueGold/30 flex items-center justify-center text-antiqueGold group-hover:bg-antiqueGold/10">
                   <PhoneIcon />
                 </div>
@@ -67,7 +69,7 @@ export default function ContactPage() {
                 </div>
               </a>
 
-              <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-4 group">
+              <a href={`mailto:${BUSINESS.email}`} onClick={() => trackEvent('email_click', 'contact')} className="flex items-center gap-4 group">
                 <div className="w-12 h-12 rounded-full border border-antiqueGold/30 flex items-center justify-center text-antiqueGold group-hover:bg-antiqueGold/10">
                   <EmailIcon />
                 </div>
@@ -97,14 +99,10 @@ export default function ContactPage() {
             </div>
 
             <div className="card-luxury p-6 md:p-8 mb-8">
-              <h3 className="font-display text-xl md:text-2xl font-semibold text-antiqueGold mb-3">Events</h3>
-              <p className="font-display text-lg font-semibold text-charcoal mb-1">
-                {BRIDAL_EXPO_ANNOUNCEMENT.title}
-              </p>
-              <p className="text-charcoal font-semibold text-sm md:text-base">{BRIDAL_EXPO_ANNOUNCEMENT.when}</p>
-              <p className="text-body-muted text-sm mt-1 mb-3">{BRIDAL_EXPO_ANNOUNCEMENT.where}</p>
-              <p className="text-body-muted text-sm md:text-base">{BRIDAL_EXPO_ANNOUNCEMENT.detail}</p>
-              <p className="text-antiqueGold font-bold text-sm md:text-base mt-3">{BRIDAL_EXPO_ANNOUNCEMENT.offer}</p>
+              <h3 className="font-display text-xl md:text-2xl font-semibold text-antiqueGold mb-4">Not sure where to start?</h3>
+              <RegisterInquireCta placement="contact" />
+              <div className="gold-line my-6" />
+              <BookEventCta placement="contact" />
             </div>
 
             <div className="card-luxury p-6 mb-8">

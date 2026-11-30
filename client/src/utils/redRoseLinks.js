@@ -1,0 +1,8 @@
+/**
+ * Red Rose Special — Registration & Inquiry Form (BoothBook).
+ * Used by "Register & Inquire" and "Claim Your Red Rose Special". No payment or contract.
+ * Override at build time with VITE_INQUIRY_FORM_URL if the form address ever changes.
+ */
+export const INQUIRY_FORM_URL =
+  import.meta.env.VITE_INQUIRY_FORM_URL?.trim() ||
+  'https://redrosephotobooth.boothbook.com/forms/Red';
