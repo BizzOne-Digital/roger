@@ -33,8 +33,8 @@ export const SERVICE_OFFERINGS = [
   {
     id: 'parties',
     title: 'Parties & Special Occasions',
-    startingAt: 300,
-    pricingLabel: 'Starting at $300 • 2-Hour Minimum',
+    startingAt: 350,
+    pricingLabel: 'Starting at $350 • 2-Hour Minimum',
     image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80',
     description:
       'You bring the party. We\'ll capture the memories! Perfect for birthdays, graduations, anniversaries, Bar & Bat Mitzvahs, retirement parties, reunions, baby showers, engagement parties, holiday parties, school events, family celebrations, and more.',
@@ -69,7 +69,7 @@ export const SERVICE_OFFERINGS = [
 export const PARTY_SERVICE = {
   heroTitle: 'Parties & Special Occasions',
   heroSubtitle: 'Your Celebration. Your Moments. Your Memories! 🌹',
-  startingAtLabel: 'Starting at just $300 • 2-Hour Minimum',
+  startingAtLabel: 'Starting at just $350 • 2-Hour Minimum',
   intro:
     'From birthdays and graduations to anniversaries, baby showers, family reunions, and milestone celebrations, Red Rose Photo Booth brings excitement, laughter, and unforgettable memories to every occasion.',
   introHighlight:
@@ -79,10 +79,10 @@ export const PARTY_SERVICE = {
     "Every celebration is unique, and we'd love to help bring your vision to life! Please call us at (916) 287-0870 for a personalized consultation. Together, we'll create a photo booth experience that makes your special party or occasion even more memorable!",
   pricingSectionTitle: 'Choose the Perfect Package for Your Celebration!',
   pricingTiers: [
-    { hours: 2, price: 300 },
-    { hours: 3, price: 450 },
-    { hours: 4, price: 600, hoursLabel: '4 Hours' },
-    { hours: 5, price: 750, hoursLabel: 'Up to 5 Hours' },
+    { hours: 2, price: 350 },
+    { hours: 3, price: 500 },
+    { hours: 4, price: 650, hoursLabel: '4 Hours' },
+    { hours: 5, price: 800, hoursLabel: 'Up to 5 Hours' },
   ],
   minimumNote: PARTY_MINIMUM_NOTE,
   schoolEventsNote: 'School events: please contact us for a consultation.',
