@@ -25,7 +25,30 @@ const expoPhotos = Array.from({ length: EXPO_PHOTO_COUNT }, (_, i) => {
   };
 });
 
+const PHCC_PHOTO_COUNT = 33;
+
+const phccPhotos = Array.from({ length: PHCC_PHOTO_COUNT }, (_, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  return {
+    url: `/gallery/phcc-thanksgiving/phcc-${n}.jpg`,
+    alt: `Guests at the PHCC Thanksgiving Dinner photo booth, University of the Pacific, photo ${i + 1}`,
+  };
+});
+
 export const DEFAULT_ALBUMS = [
+  {
+    _id: 'default-phcc-thanksgiving',
+    slug: 'phcc-thanksgiving-dinner-university-of-the-pacific',
+    title: 'PHCC Thanksgiving Dinner, University of the Pacific',
+    category: 'University & School Celebrations',
+    description:
+      'A custom autumn backdrop and personalized photo strips for the 2026 PHCC Thanksgiving Dinner at the University of the Pacific Student Center. Big laughs, bold props, and prints guests took home.',
+    eventDate: '2026-11-24',
+    coverUrl: phccPhotos[16].url,
+    photos: phccPhotos,
+    isActive: true,
+    isDefault: true,
+  },
   {
     _id: 'default-expo',
     slug: 'california-bridal-wedding-expo',

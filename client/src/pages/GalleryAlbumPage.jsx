@@ -78,9 +78,9 @@ export default function GalleryAlbumPage() {
           {photos.length === 0 ? (
             <p className="text-center text-body-muted">Photos for this album are coming soon.</p>
           ) : (
-            <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+            <ul className="columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4">
               {photos.map((photo, i) => (
-                <li key={`${photo.url}-${i}`}>
+                <li key={`${photo.url}-${i}`} className="mb-3 md:mb-4 break-inside-avoid">
                   <button
                     type="button"
                     onClick={() => setActive(i)}
@@ -92,7 +92,7 @@ export default function GalleryAlbumPage() {
                       alt={photo.alt || `${album.title} photo ${i + 1}`}
                       loading="lazy"
                       decoding="async"
-                      className="w-full aspect-[3/2] object-cover transition-transform duration-300 hover:scale-105"
+                      className="w-full h-auto block transition-transform duration-300 hover:scale-105"
                     />
                   </button>
                 </li>
