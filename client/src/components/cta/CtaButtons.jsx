@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { INQUIRY_FORM_URL } from '../../utils/redRoseLinks';
+import { INQUIRY_FORM_URL, CLAIM_SPECIAL_FORM_URL } from '../../utils/redRoseLinks';
 import { getBookingLinkHref, isBookingLinkExternal } from '../../utils/booking';
 import { trackEvent } from '../../utils/trackEvent';
 
@@ -8,7 +8,7 @@ import { trackEvent } from '../../utils/trackEvent';
  * difference between an inquiry (no commitment) and a booking (reserves the date) is always clear.
  *
  *  - RegisterInquireCta  -> inquiry form   (no payment, no contract)
- *  - ClaimSpecialCta     -> inquiry form   (promo wording; use inside promotional sections)
+ *  - ClaimSpecialCta     -> Red Rose Special form (promo wording; use inside promotional sections)
  *  - BookEventCta        -> existing BoothBook booking flow
  *
  * Props: placement (string for analytics, e.g. "home-hero"), tone ("dark" | "light" background),
@@ -64,10 +64,10 @@ const buttonClass = (variant, size) => {
   return `${base} ${sizing} tracking-[0.12em] uppercase text-center w-full sm:w-auto`.trim();
 };
 
-function InquiryLink({ event, label, placement, className, children }) {
+function InquiryLink({ event, label, placement, className, children, href = INQUIRY_FORM_URL }) {
   return (
     <a
-      href={INQUIRY_FORM_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
@@ -119,6 +119,7 @@ export function ClaimSpecialCta({
   return (
     <CtaWrap align={align} className={className}>
       <InquiryLink
+        href={CLAIM_SPECIAL_FORM_URL}
         event="cta_claim_special"
         label="claim-special"
         placement={placement}
