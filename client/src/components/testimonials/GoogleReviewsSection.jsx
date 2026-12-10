@@ -58,7 +58,7 @@ export default function GoogleReviewsSection() {
       </div>
       <div className="text-center mt-8">
         <a
-          href={data.mapsUrl || BUSINESS.googleReviewUrl}
+          href={data.mapsUrl || BUSINESS.googleReviewsViewUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-secondary inline-flex"

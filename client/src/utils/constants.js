@@ -11,6 +11,8 @@ export const BUSINESS = {
   websiteDisplay: 'www.redrosephotobooth.com',
   state: 'CA',
   googleReviewUrl: 'https://g.page/r/CeM2bTloU4n0EAI/review',
+  googleReviewsViewUrl:
+    'https://www.google.com/maps/place//data=!4m2!3m1!1s0xa0bf74b846807a93:0xf4895368396d36e3',
 };
 
 /** Official Red Rose social profiles (Roger 2026). */

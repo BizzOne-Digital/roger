@@ -54,14 +54,24 @@ export default function TestimonialsPage() {
             <p className="text-body-muted text-base md:text-lg mb-6">
               Leave us a review on Google — it helps other couples and event hosts find Red Rose Photo Booth.
             </p>
-            <a
-              href={BUSINESS.googleReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary inline-flex"
-            >
-              Leave a Google Review
-            </a>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={BUSINESS.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex justify-center"
+              >
+                Leave a Google Review
+              </a>
+              <a
+                href={BUSINESS.googleReviewsViewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary inline-flex justify-center"
+              >
+                Read Our Google Reviews
+              </a>
+            </div>
           </div>
 
           <GoogleReviewsSection />
