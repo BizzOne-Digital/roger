@@ -20,6 +20,9 @@ const CAPTIONS = {
     text: 'Planning a wedding or special celebration? Check availability for your event date, explore our packages, ask questions, and receive a free personalized quote.',
     emphasis: 'No payment, contract, or commitment required!',
   },
+  quote: {
+    text: 'No payment or commitment required to inquire.',
+  },
   book: {
     text: 'Ready to celebrate? Select your package and reserve your special event date.',
   },
@@ -87,24 +90,35 @@ export function RegisterInquireCta({
   showCaption = true,
   align = 'center',
   className = '',
+  quote = false,
 }) {
   return (
     <CtaWrap align={align} className={className}>
       <InquiryLink
         event="cta_register_inquire"
-        label="register-inquire"
+        label={quote ? 'check-availability-quote' : 'register-inquire'}
         placement={placement}
         className={buttonClass(variant, size)}
       >
-        Register &amp; Inquire
+        {quote ? 'Check Availability & Get a Free Quote' : 'Register & Inquire'}
       </InquiryLink>
-      {showCaption && (
+      {showCaption && quote && (
+        <Caption tone={tone} align={align}>
+          {CAPTIONS.quote.text}
+        </Caption>
+      )}
+      {showCaption && !quote && (
         <Caption tone={tone} align={align} emphasis={CAPTIONS.register.emphasis}>
           {CAPTIONS.register.text}
         </Caption>
       )}
     </CtaWrap>
   );
+}
+
+/** Quote-focused inquiry button used on the home, wedding and parties pages. */
+export function QuoteCta(props) {
+  return <RegisterInquireCta {...props} quote />;
 }
 
 export function ClaimSpecialCta({
@@ -181,7 +195,12 @@ export function BookEventCta({
  * Two-path chooser: inquiry first (low commitment), booking second (ready to reserve).
  * Keeps the two paths visibly separate so nobody confuses an inquiry with a booking.
  */
-export function InquiryOrBookChooser({ placement = 'unknown', tone = 'light', className = '' }) {
+export function InquiryOrBookChooser({
+  placement = 'unknown',
+  tone = 'light',
+  className = '',
+  quote = false,
+}) {
   const panel = 'border-antiqueGold/30 ' + (tone === 'dark' ? 'bg-roseNoir/50' : 'bg-white/70');
   const heading = tone === 'dark' ? 'text-warmIvory' : 'text-charcoal';
   return (
@@ -193,7 +212,12 @@ export function InquiryOrBookChooser({ placement = 'unknown', tone = 'light', cl
         <p className="text-xs font-bold uppercase tracking-[0.18em] mb-4 text-antiqueGold">
           Ask first, decide later
         </p>
-        <RegisterInquireCta placement={`${placement}-chooser`} tone={tone} variant="primary" />
+        <RegisterInquireCta
+          placement={`${placement}-chooser`}
+          tone={tone}
+          variant="primary"
+          quote={quote}
+        />
       </div>
       <div className={`rounded-lg border p-6 md:p-7 text-center ${panel}`}>
         <h3 className={`font-display text-xl md:text-2xl font-semibold mb-1 ${heading}`}>

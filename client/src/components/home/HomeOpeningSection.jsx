@@ -62,7 +62,7 @@ export default function HomeOpeningSection() {
               {text}
             </p>
           ))}
-          <RegisterInquireCta placement="home-hero" size="lg" className="mt-8" />
+          <RegisterInquireCta placement="home-hero" size="lg" className="mt-8" quote />
         </div>
       </section>
 

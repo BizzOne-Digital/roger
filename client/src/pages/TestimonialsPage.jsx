@@ -7,6 +7,7 @@ import PageHero from '../components/ui/PageHero';
 import { motion } from 'framer-motion';
 import { TESTIMONIALS_UPDATED_EVENT } from '../utils/testimonialsEvents';
 import { BUSINESS } from '../utils/constants';
+import GoogleReviewsSection from '../components/testimonials/GoogleReviewsSection';
 
 export default function TestimonialsPage() {
   usePageMeta({
@@ -62,6 +63,8 @@ export default function TestimonialsPage() {
               Leave a Google Review
             </a>
           </div>
+
+          <GoogleReviewsSection />
 
           {loading ? (
             <div className="flex justify-center py-20"><LoadingSpinner size="lg" /></div>

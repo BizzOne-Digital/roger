@@ -84,7 +84,7 @@ export default function PricingPage() {
             {PACKAGE_PAGE_INTRO.body}
           </p>
 
-          <RegisterInquireCta placement="pricing-top" className="mb-10" />
+          <RegisterInquireCta placement="pricing-top" className="mb-10" quote />
 
           <CustomPrintsSection className="!py-8 md:!py-10 mb-8 rounded-lg border border-antiqueGold/20 bg-white/50" />
 
@@ -221,7 +221,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <InquiryOrBookChooser placement="pricing-bottom" className="mb-14" />
+          <InquiryOrBookChooser placement="pricing-bottom" className="mb-14" quote />
 
           <SectionHeader title="Frequently Asked Questions" align="left" className="mb-8" />
           <div className="space-y-4">

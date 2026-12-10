@@ -16,7 +16,7 @@ export default function BookingCTA() {
         <p className="section-lead-light text-lg md:text-xl mb-10 max-w-2xl mx-auto">
           Whether you are just starting to plan or ready to reserve your date, we are here to help.
         </p>
-        <InquiryOrBookChooser placement="home-bottom" tone="dark" />
+        <InquiryOrBookChooser placement="home-bottom" tone="dark" quote />
       </div>
     </section>
   );

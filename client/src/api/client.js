@@ -114,6 +114,10 @@ export const galleryAPI = {
   delete: (id) => api.delete(`/gallery/${id}`),
 };
 
+export const googleReviewsAPI = {
+  get: () => api.get('/google-reviews'),
+};
+
 export const uploadAPI = {
   upload: (file, folder) => {
     const formData = new FormData();

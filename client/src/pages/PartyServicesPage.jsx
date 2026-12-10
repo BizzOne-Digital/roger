@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageHero from '../components/ui/PageHero';
 import BookingLink from '../components/ui/BookingLink';
+import { QuoteCta } from '../components/cta/CtaButtons';
 import { PARTY_SERVICE } from '../data/servicesContent';
 import { BUSINESS, formatPrice } from '../utils/constants';
 
@@ -81,6 +82,8 @@ export default function PartyServicesPage() {
               Contact us →
             </Link>
           </p>
+
+          <QuoteCta placement="parties" size="lg" className="mb-10" />
 
           <div className="flex flex-wrap justify-center gap-4">
             <BookingLink className="btn-primary">Explore Party Packages</BookingLink>
