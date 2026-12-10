@@ -12,7 +12,7 @@ export const BUSINESS = {
   state: 'CA',
   googleReviewUrl: 'https://g.page/r/CeM2bTloU4n0EAI/review',
   googleReviewsViewUrl:
-    'https://www.google.com/maps/place//data=!4m2!3m1!1s0xa0bf74b846807a93:0xf4895368396d36e3',
+    'https://www.google.com/search?q=Red+Rose+Photo+Booth+LLC&hl=en&gl=us&ludocid=17620706724168939235#lrd=0xa0bf74b846807a93:0xf4895368396d36e3,1',
 };
 
 /** Official Red Rose social profiles (Roger 2026). */
