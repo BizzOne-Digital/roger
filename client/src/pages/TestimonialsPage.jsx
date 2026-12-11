@@ -47,7 +47,9 @@ export default function TestimonialsPage() {
 
       <section className="section-padding bg-warmIvory">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-10 md:mb-12 p-6 md:p-8 rounded-lg border border-antiqueGold/30 bg-white/80 text-center max-w-2xl mx-auto">
+          <GoogleReviewsSection />
+
+          <div className="mb-12 md:mb-14 p-6 md:p-8 rounded-lg border border-antiqueGold/30 bg-white/80 text-center max-w-2xl mx-auto">
             <p className="font-display text-xl md:text-2xl font-semibold text-charcoal mb-2">
               Loved your experience?
             </p>
@@ -69,12 +71,10 @@ export default function TestimonialsPage() {
                 rel="noopener noreferrer"
                 className="btn-secondary inline-flex justify-center"
               >
-                Read Our Google Reviews
+                Read All Reviews on Google
               </a>
             </div>
           </div>
-
-          <GoogleReviewsSection />
 
           {loading ? (
             <div className="flex justify-center py-20"><LoadingSpinner size="lg" /></div>

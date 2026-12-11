@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { googleReviewsAPI } from '../../api/client';
-import { BUSINESS } from '../../utils/constants';
 
 function Stars({ rating }) {
   return (
@@ -55,16 +54,6 @@ export default function GoogleReviewsSection() {
             </figcaption>
           </figure>
         ))}
-      </div>
-      <div className="text-center mt-8">
-        <a
-          href={data.mapsUrl || BUSINESS.googleReviewsViewUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-secondary inline-flex"
-        >
-          Read All Reviews on Google
-        </a>
       </div>
     </div>
   );
